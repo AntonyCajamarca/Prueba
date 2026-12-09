@@ -79,12 +79,7 @@ export class MockMusicRepository implements MusicRepository {
 
     const normalized = query.trim().toLowerCase();
     const activeGenre = genre && genre !== "all" ? genre.toLowerCase() : undefined;
-    const modelLabel =
-      model === "embed"
-        ? "mock · embeddings"
-        : model === "tfidf_unigram"
-          ? "mock · tfidf sin bigramas"
-          : "mock · tfidf (bigramas)";
+    const modelLabel = model === "embed" ? "mock · embeddings" : "mock · tfidf";
 
     if (/^\d+$/.test(normalized) || normalized === "xyzqerty") {
       return {
