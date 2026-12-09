@@ -23,10 +23,10 @@ export type SearchMeta = {
   model: string;
   tookMs: number;
   candidates: number;
-  /** Términos procesados por el pipeline NLP (stems / bigramas) para mostrar en Detalles ML. */
-  terms?: string[];
   /** Sin canciones relacionadas con la consulta (contract-proposal §4). */
   noMatch?: boolean;
+  /** Hay resultados, pero ninguna canción tiene todas las palabras de la consulta: se muestra un aviso. */
+  weakMatch?: boolean;
   message?: string;
   /** Solo búsqueda por audio (contract-proposal §3). */
   transcriber?: string;
@@ -49,11 +49,13 @@ export type AudioSearchResponse = SearchResponse & {
   transcription: string;
 };
 
-export type SearchModel = "tfidf" | "tfidf_unigram" | "embed";
+export type SearchModel = "tfidf" | "embed";
 
 export interface MusicRepository {
   catalog(limit: number): Promise<Track[]>;
   search(query: string, genre?: string, model?: SearchModel): Promise<SearchResponse>;
   /** Búsqueda por un fragmento de audio (solo con el backend real). */
   searchAudio?(audio: Blob, filename: string): Promise<AudioSearchResponse>;
+  /** Modelos que el backend cargó (`/api/health` → `models`). Sin este método se asume que hay todos. */
+  availableModels?(): Promise<SearchModel[]>;
 }
